@@ -104,3 +104,33 @@ a {
     padding: 14px 0;
     border-bottom: 1px solid var(--border);
 }
+
+input, textarea, select {
+    font-family: inherit;
+    font-size: 15px;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--card);
+    color: var(--text);
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: -1px;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+/* delete later */
+.test-form {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.test-form input {
+    flex: 1;
+}
