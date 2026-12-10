@@ -1,7 +1,14 @@
 import Image from "next/image";
 import { Link, KeyRound, BookOpen } from "lucide-react";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+import { auth } from "@/lib/auth";
+import SignInButton from "@/components/SignInButton";
 
-export default function Home() {
+export default async function Home() {
+  const session = await auth.api.getSession({ headers: await headers() });
+  if (session) redirect("/dashboard");
+
   return (
     <div className="page">
       <header className="topbar">
@@ -17,7 +24,7 @@ export default function Home() {
           Save the sound effect sites, API keys, and guides that you keep losing.
         </p>
 
-        <button className="btn" disabled>Sign in with Google (soon)</button>
+        <SignInButton/>
 
         <ul className="features">
           <li>
