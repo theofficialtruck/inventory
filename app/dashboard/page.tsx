@@ -1,41 +1,31 @@
-import Image from "next/image";
-import { headers } from "next/headers";
-import { redirect } from "next/navigation";
-import { auth } from "@/lib/auth";
-import SignOutButton from "@/components/SignOutButton";
+import { Plus } from "lucide-react";
 
-export default async function DashboardPage() {
-    const session = await auth.api.getSession({ headers: await headers() });
+const titles: Record<string, string> = {
+    all: "Everything",
+    link: "Links",
+    apikey: "API keys",
+    guide: "Guides",
+};
 
-    if (!session) {
-        redirect("/");
-    }
-
-    const user = session.user;
+export default async function DashboardPage({ searchParams }: PageProps<"/dashboard">) {
+    const params = await searchParams;
+    const type = typeof params.type === "string" ? params.type : "all";
+    const title = titles[type] || "Everything";
 
     return (
-        <div className="page">
-            <header className="topbar">
-                <div className="logo">
-                    <Image src="/logo.png" alt="logo" width={28} height={28}/>
-                    <span>Inventory</span>
-                </div>
+        <div>
+            <div className="page-header">
+                <h1>{title}</h1>
+                <button className="btn" disabled>
+                    <Plus size={16}/>
+                    Add
+                </button>
+            </div>
 
-                <div className="user-menu">
-                    {user.image && (
-                        <Image src={user.image} alt="" width={28} height={28} className="avatar"/>
-                    )}
-                    <span>{user.name}</span>
-                    <SignOutButton/>
-                </div>
-            </header>
-
-            <main className="home">
-                <h1>Hey {user.name.split(" ")[0]}</h1>
-                <p className="subtitle">
-                    You are signed in as {user.email}. Stuff will show up here soon.
-                </p>
-            </main>
+            <div className="empty-state">
+                <p>Nothing here yet</p>
+                <p className="muted">Stuff that you save will soon show up here</p>
+            </div>
         </div>
     );
 }
